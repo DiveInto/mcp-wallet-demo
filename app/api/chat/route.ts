@@ -1,9 +1,14 @@
 import OpenAI from 'openai'
 import { OpenAIStream, StreamingTextResponse } from 'ai'
 
-// Create an OpenAI API client
+// Create an OpenRouter API client (using OpenAI SDK with custom base URL)
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+    apiKey: process.env.OPENAI_API_KEY, // This is actually your OpenRouter API key
+    baseURL: 'https://openrouter.ai/api/v1',
+    defaultHeaders: {
+        'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+        'X-Title': 'AI Wallet Chat',
+    },
 })
 
 export const runtime = 'edge'
@@ -40,9 +45,9 @@ Important guidelines:
 Current context: The user is in a chat interface that supports connecting Ethereum wallets (via MetaMask/WalletConnect) and Cosmos wallets (via Keplr).`
 
     try {
-        // Ask OpenAI for a streaming chat completion given the prompt
+        // Ask OpenRouter for a streaming chat completion given the prompt
         const response = await openai.chat.completions.create({
-            model: 'gpt-4-turbo-preview',
+            model: 'openai/gpt-4-turbo-preview', // OpenRouter model format
             stream: true,
             messages: [
                 { role: 'system', content: systemPrompt },

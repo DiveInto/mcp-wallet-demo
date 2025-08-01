@@ -2,11 +2,11 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { useChat } from 'ai/react'
-import { ConnectButton } from '@rainbow-me/rainbowkit'
 import { useAccount, useBalance } from 'wagmi'
 import { useKeplr } from './keplr-provider'
 import { Send, Wallet, DollarSign } from 'lucide-react'
 import { WalletConnectionModal } from './wallet-connection-modal'
+import { SimpleConnectButton } from './simple-connect-button'
 
 interface Message {
     id: string
@@ -113,7 +113,7 @@ export function ChatInterface() {
                         <h2 className="text-xl font-semibold text-white">AI Wallet Assistant</h2>
                     </div>
                     <div className="flex items-center space-x-4">
-                        <ConnectButton />
+                        <SimpleConnectButton />
                         <button
                             onClick={() => setShowWalletModal(true)}
                             className="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-lg text-sm transition-colors"
@@ -165,8 +165,8 @@ export function ChatInterface() {
                     >
                         <div
                             className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${message.role === 'user'
-                                    ? 'bg-blue-500 text-white ml-auto'
-                                    : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
+                                ? 'bg-blue-500 text-white ml-auto'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
                                 }`}
                         >
                             <p className="text-sm whitespace-pre-wrap">{message.content}</p>

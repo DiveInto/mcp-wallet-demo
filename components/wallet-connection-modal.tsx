@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { ConnectButton } from '@rainbow-me/rainbowkit'
 import { useAccount } from 'wagmi'
 import { useKeplr } from './keplr-provider'
 import { X, Wallet, ExternalLink } from 'lucide-react'
+import { SimpleConnectButton } from './simple-connect-button'
 
 interface WalletConnectionModalProps {
     isOpen: boolean
@@ -81,7 +81,7 @@ export function WalletConnectionModal({
 
                         {selectedWallet === 'ethereum' || isEthConnected ? (
                             <div className="flex justify-center">
-                                <ConnectButton />
+                                <SimpleConnectButton />
                             </div>
                         ) : (
                             <button

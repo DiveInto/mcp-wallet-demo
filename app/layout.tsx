@@ -1,6 +1,6 @@
 import './globals.css'
 import { Inter } from 'next/font/google'
-import { WalletProviders } from '@/components/wallet-providers'
+import { WalletProviders } from '@/components/simple-wallet-providers'
 
 const inter = Inter({ subsets: ['latin'] })
 
