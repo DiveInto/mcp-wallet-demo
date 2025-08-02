@@ -1,5 +1,4 @@
 import OpenAI from 'openai'
-import { OpenAIStream, StreamingTextResponse } from 'ai'
 
 // Create an OpenRouter API client (using OpenAI SDK with custom base URL)
 const openai = new OpenAI({
@@ -57,10 +56,36 @@ Current context: The user is in a chat interface that supports connecting Ethere
             max_tokens: 1000,
         })
 
-        // Convert the response into a friendly text-stream
-        const stream = OpenAIStream(response)
-        // Respond with the stream
-        return new StreamingTextResponse(stream)
+        // Create a data stream compatible with AI SDK's useChat hook
+        const dataStream = new ReadableStream({
+            async start(controller) {
+                const encoder = new TextEncoder()
+
+                try {
+                    for await (const chunk of response) {
+                        const content = chunk.choices[0]?.delta?.content
+                        if (content) {
+                            // Format as data stream that useChat expects
+                            const data = `0:"${content.replace(/"/g, '\\"')}"\n`
+                            controller.enqueue(encoder.encode(data))
+                        }
+                    }
+                } catch (error) {
+                    controller.error(error)
+                } finally {
+                    controller.close()
+                }
+            }
+        })
+
+        // Return with proper headers for AI SDK data streaming
+        return new Response(dataStream, {
+            headers: {
+                'Content-Type': 'text/plain; charset=utf-8',
+                'X-Vercel-AI-Data-Stream': 'v1',
+                'Cache-Control': 'no-cache',
+            },
+        })
     } catch (error) {
         console.error('Error in chat API:', error)
         return new Response('Error processing request', { status: 500 })
